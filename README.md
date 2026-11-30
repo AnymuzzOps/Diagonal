@@ -1,6 +1,6 @@
-# Nori & Lima
+# Carta gastronómica
 
-Proyecto de portafolio de diseño web para una marca gastronómica ficticia. Incluye una carta por categorías, un carrito accesible por teclado y una confirmación de pedido simulada. La demostración funciona en el navegador y no transmite pedidos ni procesa pagos.
+Plantilla de sushi, rolls, handrolls, ceviches, promociones y bebidas con React, Vite y Tailwind CSS. La carta conserva sus categorías y el carrito permite ajustar cantidades, eliminar productos y revisar subtotales y total.
 
 ## Desarrollo
 
@@ -11,6 +11,12 @@ npm run build
 npm run preview
 ```
 
-La carta y los precios de demostración se editan en `src/menu.js`. Las imágenes de presentación están en `public/`.
+El catálogo se edita en `src/main.jsx`. Las fotografías originales se cargan de forma diferida en el catálogo y cuentan con imágenes locales de respaldo.
 
-El flujo de GitHub Actions compila el proyecto y publica `dist/` en GitHub Pages al actualizar la rama `main`. Para usarlo, selecciona **GitHub Actions** como fuente de publicación en la configuración de Pages.
+## Pedidos por WhatsApp
+
+Configura `VITE_WHATSAPP_NUMBER` en `.env.local` o en el entorno de compilación. Usa un número autorizado con código de país, entre 8 y 15 dígitos y un signo `+` opcional. Este número es público en el sitio compilado. Sin un número configurado con el formato esperado, el carrito permanece operativo y la acción de envío queda desactivada.
+
+## GitHub Pages
+
+La configuración de Vite usa la ruta `/Diagonal/`. El flujo de GitHub Actions compila y publica `dist/` desde `main`; en la configuración de Pages se selecciona **GitHub Actions** como fuente. Para habilitar WhatsApp en ese entorno, define la variable de repositorio `VITE_WHATSAPP_NUMBER`.
