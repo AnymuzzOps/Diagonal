@@ -1,5 +1,5 @@
 {
-  "name": "nori-lima",
+  "name": "plantilla-gastronomica",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -13,5 +13,9 @@
     "react": "latest",
     "react-dom": "latest",
     "vite": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "latest",
+    "tailwindcss": "latest"
   }
 }
