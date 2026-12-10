@@ -146,24 +146,10 @@ body:has(.cart-dialog[open]) { overflow: hidden; }
 }
 
 @media (width < 40rem) {
-  /* Keep the floating control outside the scrollable content. */
-  #root {
-    display: grid;
-    grid-template-rows: minmax(0, 1fr) auto;
-    height: 100vh;
-    height: 100dvh;
-    --mobile-gutter: clamp(.75rem, 4vw, 1rem);
-  }
+  #root { --mobile-gutter: clamp(.75rem, 4vw, 1rem); }
 
-  .mobile-page {
-    display: block;
-    overflow-y: auto;
-    overscroll-behavior-y: contain;
-    scroll-padding-top: 4.25rem;
-  }
-
-  .mobile-page :is(#inicio, #contenido, #carta, #sobre-la-carta) {
-    scroll-margin-top: 0;
+  #inicio, #contenido, #carta, #sobre-la-carta {
+    scroll-margin-top: 4.25rem;
   }
 
   .site-header { position: sticky; }
@@ -268,19 +254,5 @@ body:has(.cart-dialog[open]) { overflow: hidden; }
   .cart-summary :is(a, button) { min-height: 44px; margin-top: .375rem; padding: .625rem .5rem; }
   #whatsapp-status { margin-top: .25rem; line-height: 1.2; }
 
-  .floating-cart {
-    position: relative;
-    inset: auto;
-    justify-self: end;
-    min-height: 44px;
-    margin: .375rem max(var(--mobile-gutter), env(safe-area-inset-right)) max(.375rem, env(safe-area-inset-bottom));
-    padding: .25rem .625rem;
-    gap: .5rem;
-  }
-
-  .floating-cart-icon { width: 1.75rem; height: 1.75rem; }
-  .floating-cart-icon svg { width: 16px; height: 16px; }
-  .floating-cart-label > span:first-child { font-size: .6875rem; }
-  .floating-cart-label > span:last-child { margin-top: .125rem; font-size: .625rem; }
-  .floating-cart-count { top: -.25rem; right: -.25rem; min-width: 1.125rem; height: 1.125rem; padding-inline: .125rem; font-size: .6875rem; }
+  .floating-cart { display: none; }
 }
