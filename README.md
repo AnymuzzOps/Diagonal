@@ -11,7 +11,7 @@ npm run build
 npm run preview
 ```
 
-El catálogo se edita en `src/main.jsx`. Las fotografías originales se cargan de forma diferida en el catálogo y cuentan con imágenes locales de respaldo.
+El catálogo se edita en `src/main.jsx`. Las imágenes ilustrativas generadas para el catálogo se sirven desde `public/menu/` y se cargan de forma diferida.
 
 ## Pedidos por WhatsApp
 
