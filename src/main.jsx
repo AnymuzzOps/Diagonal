@@ -124,7 +124,7 @@ function Header({ cartCount, onCartOpen }) {
 
   const handleNav = (action) => {
     action()
-    if (isOpen) menuToggle.current.focus()
+    if (isOpen) menuToggle.current.focus({ preventScroll: true })
     setIsOpen(false)
   }
 
@@ -133,7 +133,7 @@ function Header({ cartCount, onCartOpen }) {
       if (event.key === 'Escape' && isOpen) {
         event.stopPropagation()
         setIsOpen(false)
-        menuToggle.current.focus()
+        menuToggle.current.focus({ preventScroll: true })
       }
     }} className="site-header fixed inset-x-0 top-0 z-50 border-b border-rice/10 bg-header/90 backdrop-blur-xl">
       <nav aria-label="Navegación principal" className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
