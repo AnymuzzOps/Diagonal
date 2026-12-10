@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { whatsappNumber } from './config'
 import './styles.css'
@@ -271,15 +271,9 @@ function MenuSection({ cart, onAdd, onDecrease }) {
   )
 }
 
-function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, onRemove }) {
-  const drawer = useRef(null)
+function CartDrawer({ drawer, cartItems, subtotal, onAdd, onDecrease, onRemove }) {
   const total = subtotal
-
-  useEffect(() => {
-    const dialog = drawer.current
-    if (isOpen && !dialog.open) dialog.showModal()
-    if (!isOpen && dialog.open) dialog.close()
-  }, [isOpen])
+  const close = () => drawer.current?.close()
 
   const whatsappLink = useMemo(() => {
     if (!whatsappNumber) return null
@@ -292,12 +286,12 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
   }, [cartItems, total])
 
   return (
-    <dialog ref={drawer} className="cart-dialog" aria-labelledby="cart-title" onClose={onClose}>
-      <div className="cart-overlay absolute inset-0 bg-ink/60 backdrop-blur-sm transition-opacity" onClick={onClose} aria-hidden="true" />
+    <dialog ref={drawer} className="cart-dialog" aria-labelledby="cart-title">
+      <div className="cart-overlay absolute inset-0 bg-ink/60 backdrop-blur-sm transition-opacity" onClick={close} aria-hidden="true" />
       <aside className="cart-panel absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-rice transition-transform duration-300">
         <div className="cart-header flex items-center justify-between border-b border-line p-5">
           <h2 id="cart-title" className="font-display text-2xl font-semibold text-graphite">Carrito</h2>
-          <button onClick={onClose} autoFocus className="rounded-control bg-subtle p-3 text-graphite" aria-label="Cerrar carrito"><X size={20} /></button>
+          <button onClick={close} autoFocus className="rounded-control bg-subtle p-3 text-graphite" aria-label="Cerrar carrito"><X size={20} /></button>
         </div>
 
         <div className="cart-items flex-1 overflow-y-auto p-5">
@@ -409,7 +403,11 @@ function FloatingCartButton({ cartCount, onCartOpen }) {
 
 function App() {
   const [cart, setCart] = useState({})
-  const [isCartOpen, setIsCartOpen] = useState(false)
+  const cartDrawer = useRef(null)
+  const openCart = () => {
+    const drawer = cartDrawer.current
+    if (drawer && !drawer.open) drawer.showModal()
+  }
   const hasAutoOpenedCart = useRef(false)
 
   const cartItems = useMemo(() => Object.values(cart), [cart])
@@ -446,7 +444,7 @@ function App() {
     addToCart(product)
 
     if (!hasAutoOpenedCart.current) {
-      setIsCartOpen(true)
+      openCart()
       hasAutoOpenedCart.current = true
     }
   }
@@ -455,7 +453,7 @@ function App() {
     <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <div className="mobile-page contents">
-        <Header cartCount={cartCount} onCartOpen={() => setIsCartOpen(true)} />
+        <Header cartCount={cartCount} onCartOpen={openCart} />
         <main id="contenido" tabIndex={-1}>
           <HeroBanner />
           <MenuSection cart={cart} onAdd={addProductAndOpenCart} onDecrease={decreaseQuantity} />
@@ -463,8 +461,8 @@ function App() {
         </main>
         <Footer />
       </div>
-      <FloatingCartButton cartCount={cartCount} onCartOpen={() => setIsCartOpen(true)} />
-      <CartDrawer isOpen={isCartOpen} cartItems={cartItems} subtotal={subtotal} onClose={() => setIsCartOpen(false)} onAdd={addToCart} onDecrease={decreaseQuantity} onRemove={removeFromCart} />
+      <FloatingCartButton cartCount={cartCount} onCartOpen={openCart} />
+      <CartDrawer drawer={cartDrawer} cartItems={cartItems} subtotal={subtotal} onAdd={addToCart} onDecrease={decreaseQuantity} onRemove={removeFromCart} />
     </>
   )
 }
