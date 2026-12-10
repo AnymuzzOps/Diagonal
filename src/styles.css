@@ -173,7 +173,13 @@ body:has(.cart-dialog[open]) { overflow: hidden; }
   }
 
   .site-header nav > div:last-child svg { width: 18px; height: 18px; }
-  #menu-movil { padding: 0 var(--mobile-gutter) .5rem; }
+  .site-header nav > div:last-child > button:hover { translate: none; }
+
+  #menu-movil {
+    position: absolute;
+    inset: 100% 0 auto;
+    padding: 0 var(--mobile-gutter) .5rem;
+  }
   #menu-movil button { min-height: 44px; margin-top: .25rem; padding-block: .5rem; }
 
   #inicio { padding-top: 0; }
