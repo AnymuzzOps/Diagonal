@@ -178,21 +178,18 @@ function Header({ cartCount, onCartOpen }) {
 function HeroBanner() {
   return (
     <section id="inicio" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-graphite pt-24 text-rice">
-      <div className="diagonal-stripe absolute right-0 top-0 h-full w-1/2 opacity-70 lg:left-0 lg:right-auto" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:px-8 lg:py-16">
-        <figure className="relative overflow-hidden rounded-hero border border-rice/15">
-          <img
-            src={`${ASSET_BASE}rolls.webp`}
-            alt="Rolls con salmón, palta y sésamo servidos en un plato oscuro"
-            width="627"
-            height="627"
-            fetchPriority="high"
-            className="aspect-[16/9] w-full object-cover lg:aspect-[6/5]"
-          />
-          <figcaption className="absolute bottom-0 left-0 border-t-2 border-brand-red bg-graphite px-4 py-2 text-sm font-bold text-rice">
-            Desde {formatPrice(products[0].price)}
-          </figcaption>
-        </figure>
+      <div className="diagonal-stripe absolute inset-y-0 left-0 w-4/5 lg:w-3/5" aria-hidden="true" />
+      <div className="relative mx-auto grid max-w-7xl items-center gap-2 px-4 pb-10 sm:gap-5 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10 lg:px-8 lg:py-9">
+        <img
+          src={`${ASSET_BASE}hero-sushi.webp`}
+          srcSet={`${ASSET_BASE}hero-sushi-640.webp 640w, ${ASSET_BASE}hero-sushi.webp 1280w`}
+          sizes="(min-width: 1280px) 687px, (min-width: 1024px) 57vw, (min-width: 640px) calc(100vw - 3rem), calc(100vw - 2rem)"
+          alt="Rolls de salmón, palta y queso crema en un plato negro de cerámica"
+          width="1280"
+          height="960"
+          fetchPriority="high"
+          className="hero-photo mx-auto h-auto w-full"
+        />
         <div className="min-w-0 text-left">
           <h1 id="hero-title" className="font-display text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.05] tracking-tight">
             Roll especial <span className="block text-brand-highlight">de autor</span>
@@ -200,9 +197,14 @@ function HeroBanner() {
           <p className="mt-5 max-w-md text-lg leading-relaxed text-rice/85">
             Sushi, ceviche y sabores frescos para compartir.
           </p>
-          <button onClick={() => scrollToId('carta')} className="mt-7 rounded-control bg-rice px-6 py-3 text-sm font-bold text-graphite transition hover:bg-wash">
-            Ver carta
-          </button>
+          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+            <button onClick={() => scrollToId('carta')} className="rounded-control bg-rice px-6 py-3 text-sm font-bold text-graphite transition hover:bg-wash">
+              Ver carta
+            </button>
+            <p className="font-display text-base font-semibold text-rice">
+              Desde {formatPrice(products[0].price)}
+            </p>
+          </div>
         </div>
       </div>
     </section>
