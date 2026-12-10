@@ -140,7 +140,7 @@ function Header({ cartCount, onCartOpen }) {
         <button className="flex items-center gap-3" onClick={() => scrollToId('inicio')} aria-label="Ir al inicio">
           <img src={LOGO_SRC} width="64" height="64" alt="" className="h-16 w-16 rounded-thumbnail border border-rice/20 bg-rice object-contain object-center p-0.5 sm:h-16 sm:w-16" />
           <div className="text-left leading-none">
-            <span className="block text-lg font-black tracking-[0.16em] text-rice">CARTA</span>
+            <span className="block text-lg font-bold tracking-[0.16em] text-rice">CARTA</span>
             <span className="block text-xs font-bold tracking-[0.32em] text-brand-red">SUSHI</span>
           </div>
         </button>
@@ -180,7 +180,7 @@ function HeroBanner() {
     <section id="inicio" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-graphite pt-24 text-rice">
       <div className="diagonal-stripe absolute right-0 top-0 h-full w-1/2 opacity-70 lg:left-0 lg:right-auto" aria-hidden="true" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-4 pb-12 pt-4 sm:px-6 lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:px-8 lg:py-16">
-        <figure className="relative overflow-hidden rounded-panel border border-rice/15">
+        <figure className="relative overflow-hidden rounded-hero border border-rice/15">
           <img
             src={`${ASSET_BASE}rolls.webp`}
             alt="Rolls con salmón, palta y sésamo servidos en un plato oscuro"
@@ -211,14 +211,14 @@ function HeroBanner() {
 
 function ProductCard({ product, quantity = 0, onAdd, onDecrease }) {
   return (
-    <article className="group overflow-hidden rounded-panel border border-line bg-rice transition duration-300 hover:-translate-y-1">
+    <article className="group overflow-hidden border-b border-line transition duration-300 hover:-translate-y-1">
       <div className="h-52 overflow-hidden">
         <img src={productImage(product)} alt="" width="362" height="362" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
       </div>
       <div className="p-5">
         <div className="flex items-start justify-between gap-4">
           <h4 className="font-display text-xl font-semibold text-graphite">{product.name}</h4>
-          <p className="shrink-0 text-lg font-black text-brand-red">{formatPrice(product.price)}</p>
+          <p className="shrink-0 font-display text-lg font-bold text-brand-red">{formatPrice(product.price)}</p>
         </div>
         <p className="mt-2 min-h-12 text-sm leading-6 text-muted">{product.description}</p>
         <div className="mt-5 flex items-center justify-between gap-3">
@@ -300,17 +300,17 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
 
         <div className="flex-1 overflow-y-auto p-5">
           {cartItems.length === 0 ? (
-            <div className="grid h-full place-items-center rounded-panel border border-dashed border-line-strong p-8 text-center">
+            <div className="grid h-full place-items-center border border-dashed border-line-strong p-8 text-center">
               <div>
                 <ShoppingBag className="mx-auto text-brand-red" size={42} />
-                <p className="mt-4 text-xl font-black text-graphite">Tu carrito está vacío</p>
+                <p className="mt-4 font-display text-xl font-semibold text-graphite">Tu carrito está vacío</p>
                 <p className="mt-2 text-sm text-quiet">Agrega productos de la carta para armar tu pedido.</p>
               </div>
             </div>
           ) : (
             <div className="space-y-4">
               {cartItems.map(({ product, quantity }) => (
-                <div key={product.id} className="rounded-panel border border-line p-4">
+                <div key={product.id} className="border-b border-line p-4">
                   <div className="flex gap-4">
                     <img src={productImage(product)} alt="" width="362" height="362" loading="lazy" decoding="async" className="h-20 w-20 rounded-thumbnail object-cover" />
                     <div className="flex-1">
@@ -337,9 +337,9 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
         </div>
 
         <div className="border-t border-line bg-rice p-5">
-          <div className="space-y-2 rounded-panel bg-subtle p-4">
+          <div className="space-y-2 rounded-thumbnail bg-subtle p-4">
             <div className="flex justify-between text-sm font-bold text-muted"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
-            <div className="flex justify-between text-xl font-black text-graphite"><span>Total final</span><span>{formatPrice(total)}</span></div>
+            <div className="flex justify-between font-display text-xl font-bold text-graphite"><span>Total final</span><span>{formatPrice(total)}</span></div>
           </div>
           {cartItems.length > 0 && (whatsappLink ? (
             <a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="mt-4 block w-full rounded-control bg-brand-red px-6 py-4 text-center text-sm font-black uppercase tracking-[0.16em] text-rice transition hover:-translate-y-0.5 hover:bg-brand-hover">
@@ -360,7 +360,7 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
 function AboutMenu() {
   return (
     <section id="sobre-la-carta" tabIndex={-1} className="bg-rice px-4 py-20 sm:px-6 lg:px-8">
-      <div className="relative mx-auto min-h-[360px] max-w-7xl overflow-hidden rounded-panel bg-wash p-8 sm:p-10">
+      <div className="relative mx-auto min-h-[360px] max-w-7xl overflow-hidden bg-wash p-8 sm:p-10">
         <div className="absolute inset-0 about-stripe" />
         <div className="absolute bottom-8 right-8 h-48 w-48 rounded-full bg-brand-red/15" />
         <div className="relative max-w-lg">
