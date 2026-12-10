@@ -126,9 +126,11 @@ a {
 .cart-dialog::backdrop { background: transparent; }
 body:has(.cart-dialog[open]) { overflow: hidden; }
 
-@starting-style {
-  .cart-dialog[open] .cart-overlay { opacity: 0; }
-  .cart-dialog[open] .cart-panel { transform: translateX(100%); }
+@media (width >= 40rem) {
+  @starting-style {
+    .cart-dialog[open] .cart-overlay { opacity: 0; }
+    .cart-dialog[open] .cart-panel { transform: translateX(100%); }
+  }
 }
 
 @media (max-width: 390px) {
@@ -141,15 +143,6 @@ body:has(.cart-dialog[open]) { overflow: hidden; }
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
-}
-
-@supports (transition-behavior: allow-discrete) {
-  .cart-dialog {
-    transition: display 300ms allow-discrete, overlay 300ms allow-discrete;
-  }
-
-  .cart-dialog:not([open]) .cart-overlay { opacity: 0; }
-  .cart-dialog:not([open]) .cart-panel { transform: translateX(100%); }
 }
 
 @media (width < 40rem) {
@@ -253,6 +246,9 @@ body:has(.cart-dialog[open]) { overflow: hidden; }
     height: 100dvh;
     overscroll-behavior: contain;
   }
+
+  .cart-overlay, .cart-panel { transition: none; }
+  .cart-overlay { backdrop-filter: none; }
 
   .cart-header, .cart-summary { flex: none; padding: .5rem var(--mobile-gutter); }
   .cart-header { padding-top: max(.5rem, env(safe-area-inset-top)); }
