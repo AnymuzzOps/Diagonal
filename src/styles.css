@@ -254,5 +254,24 @@ body:has(.cart-dialog[open]) { overflow: hidden; }
   .cart-summary :is(a, button) { min-height: 44px; margin-top: .375rem; padding: .625rem .5rem; }
   #whatsapp-status { margin-top: .25rem; line-height: 1.2; }
 
-  .floating-cart { display: none; }
+  .floating-cart {
+    right: max(var(--mobile-gutter), env(safe-area-inset-right));
+    bottom: max(.75rem, env(safe-area-inset-bottom));
+    min-height: 44px;
+    padding: .25rem .625rem;
+    gap: .5rem;
+  }
+
+  .floating-cart-icon { width: 1.75rem; height: 1.75rem; }
+  .floating-cart-icon svg { width: 16px; height: 16px; }
+  .floating-cart-label > span:first-child { font-size: .6875rem; }
+  .floating-cart-label > span:last-child { margin-top: .125rem; font-size: .625rem; }
+  .floating-cart-count {
+    top: -.25rem;
+    right: -.25rem;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    padding-inline: .125rem;
+    font-size: .6875rem;
+  }
 }
