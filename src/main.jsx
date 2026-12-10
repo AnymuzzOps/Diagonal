@@ -135,7 +135,7 @@ function Header({ cartCount, onCartOpen }) {
         setIsOpen(false)
         menuToggle.current.focus()
       }
-    }} className="fixed inset-x-0 top-0 z-50 border-b border-rice/10 bg-header/90 backdrop-blur-xl">
+    }} className="site-header fixed inset-x-0 top-0 z-50 border-b border-rice/10 bg-header/90 backdrop-blur-xl">
       <nav aria-label="Navegación principal" className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         <button className="flex items-center gap-3" onClick={() => scrollToId('inicio')} aria-label="Ir al inicio">
           <img src={LOGO_SRC} width="64" height="64" alt="" className="h-16 w-16 rounded-thumbnail border border-rice/20 bg-rice object-contain object-center p-0.5 sm:h-16 sm:w-16" />
@@ -179,7 +179,7 @@ function HeroBanner() {
   return (
     <section id="inicio" aria-labelledby="hero-title" className="relative isolate overflow-hidden bg-graphite pt-24 text-rice">
       <div className="diagonal-stripe absolute inset-y-0 left-0 w-4/5 lg:w-3/5" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl items-center gap-2 px-4 pb-10 sm:gap-5 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10 lg:px-8 lg:py-9">
+      <div className="hero-layout relative mx-auto grid max-w-7xl items-center gap-2 px-4 pb-10 sm:gap-5 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-10 lg:px-8 lg:py-9">
         <img
           src={`${ASSET_BASE}hero-sushi.webp`}
           srcSet={`${ASSET_BASE}hero-sushi-640.webp 640w, ${ASSET_BASE}hero-sushi.webp 1280w`}
@@ -190,14 +190,14 @@ function HeroBanner() {
           fetchPriority="high"
           className="hero-photo mx-auto h-auto w-full"
         />
-        <div className="min-w-0 text-left">
+        <div className="hero-copy min-w-0 text-left">
           <h1 id="hero-title" className="font-display text-[clamp(2.75rem,6vw,4.5rem)] font-semibold leading-[1.05] tracking-tight">
             Roll especial <span className="block text-brand-highlight">de autor</span>
           </h1>
           <p className="mt-5 max-w-md text-lg leading-relaxed text-rice/85">
             Sushi, ceviche y sabores frescos para compartir.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <div className="hero-actions mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
             <button onClick={() => scrollToId('carta')} className="rounded-control bg-rice px-6 py-3 text-sm font-bold text-graphite transition hover:bg-wash">
               Ver carta
             </button>
@@ -213,19 +213,19 @@ function HeroBanner() {
 
 function ProductCard({ product, quantity = 0, onAdd, onDecrease }) {
   return (
-    <article className="group overflow-hidden border-b border-line transition duration-300 hover:-translate-y-1">
-      <div className="h-52 overflow-hidden">
+    <article className="product-card group overflow-hidden border-b border-line transition duration-300 hover:-translate-y-1">
+      <div className="product-media h-52 overflow-hidden">
         <img src={productImage(product)} alt="" width="362" height="362" loading="lazy" decoding="async" className="h-full w-full object-cover transition duration-500 group-hover:scale-110" />
       </div>
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-4">
+      <div className="product-content p-5">
+        <div className="product-heading flex items-start justify-between gap-4">
           <h4 className="font-display text-xl font-semibold text-graphite">{product.name}</h4>
           <p className="shrink-0 font-display text-lg font-bold text-brand-red">{formatPrice(product.price)}</p>
         </div>
-        <p className="mt-2 min-h-12 text-sm leading-6 text-muted">{product.description}</p>
-        <div className="mt-5 flex items-center justify-between gap-3">
+        <p className="product-description mt-2 min-h-12 text-sm leading-6 text-muted">{product.description}</p>
+        <div className="product-actions mt-5 flex items-center justify-between gap-3">
           {quantity > 0 ? (
-            <div className="flex items-center rounded-control bg-subtle p-1">
+            <div className="quantity-controls flex items-center rounded-control bg-subtle p-1">
               <button onClick={() => onDecrease(product.id)} className="grid h-10 w-10 place-items-center rounded-control border border-line bg-rice text-graphite" aria-label={`Disminuir ${product.name}`}><Minus size={17} /></button>
               <span className="w-10 text-center text-sm font-black text-graphite">{quantity}</span>
               <button onClick={() => onAdd(product)} className="grid h-10 w-10 place-items-center rounded-control border-2 border-brand-red bg-graphite text-rice transition hover:bg-charcoal" aria-label={`Aumentar ${product.name}`}><Plus size={17} /></button>
@@ -246,19 +246,19 @@ function MenuSection({ cart, onAdd, onDecrease }) {
   return (
     <section id="carta" aria-labelledby="menu-title" className="bg-canvas px-4 py-20 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div className="menu-heading mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <h2 id="menu-title" className="font-display text-4xl font-semibold text-graphite sm:text-5xl">Sabores directos al carrito</h2>
           <p className="max-w-md text-muted">Elige rolls, handrolls, ceviches, promociones y bebidas. Agrega tus favoritos al carrito y revisa tu pedido.</p>
         </div>
 
-        <div className="space-y-14">
+        <div className="menu-categories space-y-14">
           {categories.map((category) => (
             <div key={category}>
-              <div className="mb-6 flex items-center gap-4">
+              <div className="category-heading mb-6 flex items-center gap-4">
                 <h3 className="font-display text-2xl font-semibold text-graphite">{category}</h3>
                 <div className="h-px flex-1 bg-gradient-to-r from-brand-red/60 to-transparent" />
               </div>
-              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="product-grid grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 {products.filter((product) => product.category === category).map((product) => (
                   <ProductCard key={product.id} product={product} quantity={cart[product.id]?.quantity} onAdd={onAdd} onDecrease={onDecrease} />
                 ))}
@@ -295,14 +295,14 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
     <dialog ref={drawer} className="cart-dialog" aria-labelledby="cart-title" onClose={onClose}>
       <div className="cart-overlay absolute inset-0 bg-ink/60 backdrop-blur-sm transition-opacity" onClick={onClose} aria-hidden="true" />
       <aside className="cart-panel absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-rice transition-transform duration-300">
-        <div className="flex items-center justify-between border-b border-line p-5">
+        <div className="cart-header flex items-center justify-between border-b border-line p-5">
           <h2 id="cart-title" className="font-display text-2xl font-semibold text-graphite">Carrito</h2>
           <button onClick={onClose} autoFocus className="rounded-control bg-subtle p-3 text-graphite" aria-label="Cerrar carrito"><X size={20} /></button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5">
+        <div className="cart-items flex-1 overflow-y-auto p-5">
           {cartItems.length === 0 ? (
-            <div className="grid h-full place-items-center border border-dashed border-line-strong p-8 text-center">
+            <div className="cart-empty grid h-full place-items-center border border-dashed border-line-strong p-8 text-center">
               <div>
                 <ShoppingBag className="mx-auto text-brand-red" size={42} />
                 <p className="mt-4 font-display text-xl font-semibold text-graphite">Tu carrito está vacío</p>
@@ -312,8 +312,8 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
           ) : (
             <div className="space-y-4">
               {cartItems.map(({ product, quantity }) => (
-                <div key={product.id} className="border-b border-line p-4">
-                  <div className="flex gap-4">
+                <div key={product.id} className="cart-item border-b border-line p-4">
+                  <div className="cart-item-details flex gap-4">
                     <img src={productImage(product)} alt="" width="362" height="362" loading="lazy" decoding="async" className="h-20 w-20 rounded-thumbnail object-cover" />
                     <div className="flex-1">
                       <div className="flex justify-between gap-3">
@@ -326,7 +326,7 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
                   </div>
                   <div className="mt-4 flex items-center justify-between">
                     <span className="text-sm font-bold text-quiet">Cantidad</span>
-                    <div className="flex items-center rounded-control bg-subtle p-1">
+                    <div className="quantity-controls flex items-center rounded-control bg-subtle p-1">
                       <button onClick={() => onDecrease(product.id)} className="grid h-11 w-11 place-items-center rounded-control border border-line bg-rice text-graphite" aria-label={`Disminuir ${product.name}`}><Minus size={18} /></button>
                       <span className="w-10 text-center text-sm font-black text-graphite">{quantity}</span>
                       <button onClick={() => onAdd(product)} className="grid h-11 w-11 place-items-center rounded-control border-2 border-brand-red bg-graphite text-rice transition hover:bg-charcoal" aria-label={`Aumentar ${product.name}`}><Plus size={18} /></button>
@@ -338,8 +338,8 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
           )}
         </div>
 
-        <div className="border-t border-line bg-rice p-5">
-          <div className="space-y-2 rounded-thumbnail bg-subtle p-4">
+        <div className="cart-summary border-t border-line bg-rice p-5">
+          <div className="cart-totals space-y-2 rounded-thumbnail bg-subtle p-4">
             <div className="flex justify-between text-sm font-bold text-muted"><span>Subtotal</span><span>{formatPrice(subtotal)}</span></div>
             <div className="flex justify-between font-display text-xl font-bold text-graphite"><span>Total final</span><span>{formatPrice(total)}</span></div>
           </div>
@@ -362,7 +362,7 @@ function CartDrawer({ isOpen, cartItems, subtotal, onClose, onAdd, onDecrease, o
 function AboutMenu() {
   return (
     <section id="sobre-la-carta" tabIndex={-1} className="bg-rice px-4 py-20 sm:px-6 lg:px-8">
-      <div className="relative mx-auto min-h-[360px] max-w-7xl overflow-hidden bg-wash p-8 sm:p-10">
+      <div className="about-content relative mx-auto min-h-[360px] max-w-7xl overflow-hidden bg-wash p-8 sm:p-10">
         <div className="absolute inset-0 about-stripe" />
         <div className="absolute bottom-8 right-8 h-48 w-48 rounded-full bg-brand-red/15" />
         <div className="relative max-w-lg">
@@ -376,7 +376,7 @@ function AboutMenu() {
 
 function Footer() {
   return (
-    <footer className="bg-ink px-4 py-10 text-rice sm:px-6 lg:px-8">
+    <footer className="site-footer bg-ink px-4 py-10 text-rice sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 md:flex-row">
         <div className="flex items-center gap-3">
           <img src={LOGO_SRC} width="56" height="56" alt="" className="h-14 w-14 rounded-thumbnail bg-rice object-contain object-center p-0.5" />
@@ -395,14 +395,14 @@ function FloatingCartButton({ cartCount, onCartOpen }) {
       className="floating-cart shadow-edge fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-control border border-rice/20 bg-brand-red px-5 py-4 text-rice transition hover:-translate-y-1 hover:bg-brand-hover sm:bottom-7 sm:right-7 sm:px-6"
       aria-label={`Abrir carrito, ${cartCount} productos`}
     >
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-graphite text-rice">
+      <span className="floating-cart-icon grid h-12 w-12 place-items-center rounded-full bg-graphite text-rice">
         <ShoppingBag size={26} />
       </span>
-      <span className="flex flex-col items-start leading-none">
+      <span className="floating-cart-label flex flex-col items-start leading-none">
         <span className="text-base font-black uppercase tracking-[0.12em] text-rice">Carrito</span>
         <span className="mt-1 text-xs font-bold text-rice/85">{cartCount > 0 ? `${cartCount} producto${cartCount === 1 ? '' : 's'}` : 'Ver pedido'}</span>
       </span>
-      {cartCount > 0 && <span className="absolute -right-2 -top-2 grid h-8 min-w-8 place-items-center rounded-full border-2 border-brand-red bg-rice px-2 text-sm font-black text-brand-red">{cartCount}</span>}
+      {cartCount > 0 && <span className="floating-cart-count absolute -right-2 -top-2 grid h-8 min-w-8 place-items-center rounded-full border-2 border-brand-red bg-rice px-2 text-sm font-black text-brand-red">{cartCount}</span>}
     </button>
   )
 }
@@ -454,13 +454,15 @@ function App() {
   return (
     <>
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
-      <Header cartCount={cartCount} onCartOpen={() => setIsCartOpen(true)} />
-      <main id="contenido" tabIndex={-1}>
-        <HeroBanner />
-        <MenuSection cart={cart} onAdd={addProductAndOpenCart} onDecrease={decreaseQuantity} />
-        <AboutMenu />
-      </main>
-      <Footer />
+      <div className="mobile-page contents">
+        <Header cartCount={cartCount} onCartOpen={() => setIsCartOpen(true)} />
+        <main id="contenido" tabIndex={-1}>
+          <HeroBanner />
+          <MenuSection cart={cart} onAdd={addProductAndOpenCart} onDecrease={decreaseQuantity} />
+          <AboutMenu />
+        </main>
+        <Footer />
+      </div>
       <FloatingCartButton cartCount={cartCount} onCartOpen={() => setIsCartOpen(true)} />
       <CartDrawer isOpen={isCartOpen} cartItems={cartItems} subtotal={subtotal} onClose={() => setIsCartOpen(false)} onAdd={addToCart} onDecrease={decreaseQuantity} onRemove={removeFromCart} />
     </>
